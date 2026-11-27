@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Appahand — Coming Soon</title>
+  <meta name="description" content="Appahand is a Ghanaian general trading company. Something new is on the way.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:image" content="https://appahandgh.github.io/assets/appahand-logo-light.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-display: "Inter", -apple-system, Arial, sans-serif;
+      --font-text: "Inter", -apple-system, Arial, sans-serif;
+
+      --space-1: 4px;  --space-2: 8px;  --space-4: 16px; --space-6: 24px;
+      --space-8: 32px; --space-12: 48px; --space-16: 64px; --space-32: 128px;
+
+      --radius-control: 4px;
+      --radius-container: 8px;
+      --control-height: 40px;
+      --header-height: 56px;
+
+      --container: 1034px;
+      --container-wide: 1112px;
+      --container-text: 816px;
+      --gutter-edge: 32px;
+
+      --ease: cubic-bezier(0.5, 0, 0, 0.75);
+      --dur-fast: 0.3s;
+      --dur-slow: 0.5s;
+
+      --bg: #000000;
+      --surface: #222222;
+      --surface-translucent: rgba(255, 255, 255, 0.133);
+      --media-control: rgba(128, 128, 128, 0.65);
+      --text-primary: #ffffff;
+      --text-default: #eeeeee;
+      --text-secondary: #d0d1d2;
+      --accent: #4c94ff;
+      --accent-fill: #006afe;
+      --on-accent: #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text-default);
+      font: 400 14px/20px var(--font-text);
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 500; margin: 0; color: var(--text-primary); letter-spacing: normal; }
+    p { margin: 0; }
+    a { color: inherit; }
+
+    .skip-link {
+      position: absolute; left: var(--space-4); top: -100px; z-index: 100;
+      background: var(--accent-fill); color: var(--on-accent);
+      padding: var(--space-2) var(--space-4); border-radius: var(--radius-control);
+      font-weight: 500; text-decoration: none;
+    }
+    .skip-link:focus { top: var(--space-4); }
+
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .container { width: min(var(--container), 100% - 48px); margin-inline: auto; }
+    .container-wide { width: min(var(--container-wide), 100% - 48px); margin-inline: auto; }
+    .container-text { width: min(var(--container-text), 100% - 48px); margin-inline: auto; }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      position: absolute; inset: 0 0 auto 0; z-index: 10;
+      height: var(--header-height);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 var(--gutter-edge);
+      color: var(--text-primary);
+      animation: fade-in var(--dur-slow) var(--ease) both;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; font: 500 17px/20px var(--font-display); color: var(--text-primary);
+    }
+    .brand img { height: 30px; width: auto; display: block; }
+    .brand img:last-child { height: 22px; }
+    .nav { display: flex; gap: var(--space-1); }
+    .nav a {
+      font: 500 14px/20px var(--font-text);
+      text-decoration: none; color: var(--text-primary);
+      padding: 6px 16px; border-radius: var(--radius-control);
+      transition: background-color var(--dur-fast) var(--ease);
+    }
+    .nav a:hover { background: rgba(255, 255, 255, 0.1); }
+
+    /* ---------- Hero (generated media) ---------- */
+    .hero {
+      position: relative;
+      height: clamp(575px, 68vh, 760px);
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .hero-media {
+      position: absolute; inset: 0; z-index: -2;
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      background: #0a0a0a;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background:
+        linear-gradient(to top, rgba(0,0,0,1), rgba(0,0,0,0.35) 45%, rgba(0,0,0,0) 70%),
+        linear-gradient(to right, rgba(0,0,0,0.55), rgba(0,0,0,0) 55%),
+        linear-gradient(to bottom, rgba(0,0,0,0.55), rgba(0,0,0,0) 22%);
+    }
+
+    .hero-content {
+      position: absolute; left: var(--gutter-edge); right: var(--gutter-edge); bottom: var(--space-12);
+      max-width: 560px;
+      animation: rise var(--dur-slow) var(--ease) 0.15s both;
+    }
+    .chip {
+      display: inline-block;
+      font: 500 14px/20px var(--font-text); color: var(--text-primary);
+      padding: 6px 10px; border-radius: var(--radius-control);
+      background: var(--surface-translucent);
+      margin-bottom: var(--space-6);
+    }
+    .hero h1 { font-size: 56px; line-height: 64px; }
+    .hero .lead { margin-top: var(--space-2); }
+    .hero .actions { margin-top: var(--space-8); }
+
+    .media-control {
+      position: absolute; right: var(--gutter-edge); bottom: var(--space-12);
+      width: 40px; height: 40px; border: 0; border-radius: var(--radius-control);
+      background: var(--media-control); color: #fff; cursor: pointer;
+      display: grid; place-items: center;
+    }
+    .media-control svg { width: 16px; height: 16px; }
+
+    .lead { font: 400 20px/28px var(--font-display); color: var(--text-secondary); }
+
+    /* ---------- Buttons ---------- */
+    .actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      height: var(--control-height); min-width: 196px; padding: 0 24px;
+      border: 0; border-radius: var(--radius-control);
+      font: 500 14px/20px var(--font-text); text-decoration: none; cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease), filter var(--dur-fast) var(--ease);
+    }
+    .btn-primary {
+      background:
+        linear-gradient(94.68deg, rgba(255,255,255,0) 28%, rgba(255,255,255,0.07) 49%, rgba(255,255,255,0.10) 57%, rgba(255,255,255,0) 80%),
+        var(--accent-fill);
+      color: var(--on-accent);
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-secondary { background: var(--surface); color: var(--text-default); }
+    .btn-secondary:hover { background: #2e2e2e; }
+
+    /* ---------- Statement row ---------- */
+    .section { padding-block: var(--space-32); }
+    .statement-row {
+      display: grid; grid-template-columns: 1fr auto; gap: var(--space-16); align-items: end;
+    }
+    .statement { font-size: 64px; line-height: 72px; color: var(--accent); max-width: 12ch; }
+    .statement-row .lead { margin-top: var(--space-6); max-width: 520px; }
+    .stat { text-align: right; }
+    .stat-num { font: 500 64px/72px var(--font-display); color: var(--accent); font-variant-numeric: tabular-nums; }
+    .stat-label { font: 500 17px/20px var(--font-text); color: var(--text-secondary); margin-top: var(--space-1); }
+
+    /* ---------- Tabbed panel ---------- */
+    .section-head { text-align: center; }
+    .section-heading { font-size: 48px; line-height: 56px; }
+    .section-head .lead { margin-top: var(--space-2); }
+
+    .panel {
+      position: relative; margin-top: var(--space-16);
+      height: clamp(360px, 44vw, 600px); overflow: hidden; isolation: isolate;
+    }
+    .panel-art {
+      position: absolute; inset: 0; z-index: -2;
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      opacity: 0; transform: scale(1.04);
+      transition: opacity var(--dur-slow) var(--ease), transform 6s ease-out;
+    }
+    .panel-art.is-active { opacity: 1; transform: scale(1); }
+    .panel::after {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.75) 82%, #000 100%);
+    }
+
+    /* ---------- Solar showcase (progress tabs) ---------- */
+    .showcase-frame {
+      position: relative; margin-top: var(--space-16);
+      aspect-ratio: 2 / 1; border-radius: var(--radius-container); overflow: hidden; background: var(--surface);
+    }
+    .showcase-frame img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      opacity: 0; transition: opacity var(--dur-slow) var(--ease);
+    }
+    .showcase-frame img.is-active { opacity: 1; }
+    .showcase-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); margin-top: var(--space-6); }
+    .showcase-tab {
+      text-align: left; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; font: inherit;
+      display: flex; flex-direction: column; justify-content: flex-start; align-self: start;
+      opacity: 0.35; transition: opacity var(--dur-fast) var(--ease);
+    }
+    .showcase-tab[aria-selected="true"], .showcase-tab:hover { opacity: 1; }
+    .showcase-bar { display: block; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.3); overflow: hidden; margin-bottom: var(--space-6); }
+    .showcase-bar i { display: block; height: 100%; width: 0; background: #fff; }
+    .showcase-tab[aria-selected="true"] .showcase-bar i { width: 100%; }
+    .showcase-tab.is-timing .showcase-bar i { animation: fill-bar 6s linear both; }
+    .showcase-title { display: block; font: 500 34px/44px var(--font-display); color: var(--text-primary); }
+    .showcase-desc { display: block; font: 400 17px/24px var(--font-text); color: var(--text-secondary); margin-top: var(--space-2); max-width: 240px; }
+    @keyframes fill-bar { from { width: 0; } to { width: 100%; } }
+
+    /* ---------- Registration form ---------- */
+    .form-frame {
+      width: min(680px, 100%); margin: var(--space-16) auto 0;
+      background: #fff; border-radius: var(--radius-container); overflow: hidden;
+    }
+    .form-frame iframe { display: block; width: 100%; height: 2400px; border: 0; }
+    .form-toggle-row { display: flex; justify-content: center; margin-top: var(--space-8); }
+    .form-collapse {
+      display: grid; grid-template-rows: 0fr;
+      transition: grid-template-rows var(--dur-slow) var(--ease);
+    }
+    .form-collapse > .form-inner {
+      min-height: 0; overflow: hidden; visibility: hidden;
+      transition: visibility 0s linear var(--dur-slow);
+    }
+    .form-collapse.is-open { grid-template-rows: 1fr; }
+    .form-collapse.is-open > .form-inner { visibility: visible; transition-delay: 0s; }
+    .form-thanks { margin-top: var(--space-6); font: 500 17px/24px var(--font-text); color: var(--accent); }
+    .form-fallback { text-align: center; margin-top: var(--space-4); font-size: 12px; line-height: 18px; color: var(--text-secondary); }
+
+    /* ---------- Closing banner ---------- */
+    .banner {
+      position: relative; height: clamp(440px, 40vw, 560px);
+      overflow: hidden; isolation: isolate;
+    }
+    .banner img {
+      position: absolute; inset: 0; z-index: -2;
+      width: 100%; height: 100%; object-fit: cover; object-position: center 60%;
+    }
+    .banner::after {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background:
+        linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.25) 60%, rgba(0,0,0,0) 80%),
+        linear-gradient(to right, rgba(0,0,0,0.8), rgba(0,0,0,0.35) 45%, rgba(0,0,0,0) 70%),
+        linear-gradient(to bottom, #000, rgba(0,0,0,0) 20%);
+    }
+    .banner-content {
+      position: absolute; left: var(--gutter-edge); right: var(--gutter-edge); bottom: var(--space-12);
+      max-width: 560px;
+    }
+    .banner h2 { font-size: 56px; line-height: 64px; }
+    .banner .lead { margin-top: var(--space-2); }
+    .banner .actions { margin-top: var(--space-8); }
+    .panel-caption {
+      position: absolute; left: 50%; bottom: var(--space-12); transform: translateX(-50%);
+      width: min(var(--container-text), 100% - 48px);
+      text-align: center; font: 500 20px/28px var(--font-display); color: var(--text-primary);
+      transition: opacity var(--dur-fast) var(--ease);
+    }
+
+    .tabs {
+      position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-1);
+      height: 52px; padding: var(--space-1); margin-top: var(--space-6);
+      border-radius: var(--radius-container); background: var(--surface-translucent);
+    }
+    .tab-indicator {
+      position: absolute; top: 4px; bottom: 4px; left: 4px;
+      width: calc((100% - 16px) / 3);
+      border-radius: var(--radius-control); background: rgba(255,255,255,0.16);
+      transition: transform var(--dur-fast) var(--ease);
+    }
+    .tab {
+      position: relative; z-index: 1;
+      height: 44px; border: 0; border-radius: var(--radius-control); background: transparent; cursor: pointer;
+      font: 500 17px/20px var(--font-text); color: var(--text-secondary);
+      transition: color var(--dur-fast) var(--ease);
+    }
+    .tab[aria-selected="true"] { color: var(--text-primary); }
+
+    /* ---------- Notify split ---------- */
+    .notify {
+      display: grid; grid-template-columns: 400px 1fr; gap: var(--space-16); align-items: center;
+    }
+    .notify h2 { font-size: 48px; line-height: 56px; }
+    .notify p { font-size: 17px; line-height: 24px; color: var(--text-secondary); margin-top: var(--space-4); }
+    .notify .actions { margin-top: var(--space-8); }
+    .notify-card {
+      background: var(--surface); border-radius: var(--radius-container);
+      padding: var(--space-12); display: grid; gap: var(--space-8);
+    }
+    .fact { display: grid; gap: var(--space-1); }
+    .fact-label { font: 500 14px/20px var(--font-text); color: var(--text-secondary); }
+    .fact-value { font: 500 24px/28px var(--font-display); color: var(--text-primary); }
+    .fact + .fact { border-top: 1px solid rgba(255,255,255,0.08); padding-top: var(--space-8); }
+
+    /* ---------- Footer ---------- */
+    .footnotes {
+      font-size: 12px; line-height: 18px; color: var(--text-secondary);
+      padding-bottom: var(--space-32);
+    }
+    .site-footer {
+      min-height: 70px; padding: var(--space-6);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2) var(--space-4);
+      font: 500 12px/18px var(--font-text); color: var(--text-secondary);
+    }
+    .site-footer a { text-decoration: none; }
+    .site-footer a:hover { color: var(--text-primary); }
+
+    /* ---------- Motion ---------- */
+    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease); }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1199px) {
+      .statement, .stat-num { font-size: 56px; line-height: 64px; }
+      .section-heading, .notify h2 { font-size: 40px; line-height: 48px; }
+      .banner h2 { font-size: 48px; line-height: 56px; }
+    }
+    @media (max-width: 899px) {
+      .statement-row, .notify { grid-template-columns: 1fr; }
+      .stat { text-align: left; }
+      .nav { display: none; }
+      .showcase-tabs { grid-template-columns: repeat(2, 1fr); gap: var(--space-6) var(--space-4); }
+    }
+    @media (max-width: 599px) {
+      :root { --gutter-edge: 16px; }
+      .container, .container-wide, .container-text { width: calc(100% - 32px); }
+      .section { padding-block: 96px; }
+      .hero h1 { font-size: 40px; line-height: 48px; }
+      .statement, .stat-num { font-size: 40px; line-height: 48px; }
+      .section-heading, .notify h2 { font-size: 34px; line-height: 40px; }
+      .lead { font-size: 17px; line-height: 24px; }
+      .actions { flex-direction: column; }
+      .btn { width: 100%; }
+      .hero-content { right: calc(var(--gutter-edge) + 56px); }
+      .tab { font-size: 14px; }
+      .panel { height: 360px; }
+      .banner h2 { font-size: 34px; line-height: 40px; }
+      .showcase-frame { aspect-ratio: 4 / 3; }
+      .showcase-tabs { grid-template-columns: 1fr; gap: var(--space-6); }
+      .showcase-title { font-size: 24px; line-height: 28px; }
+      .showcase-bar { margin-bottom: var(--space-4); }
+      .notify-card { padding: var(--space-8); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top">
+      <img src="assets/appahand-mark.png" alt="" width="28" height="26">
+      <img src="assets/appahand-wordmark-white.png" alt="Appahand" width="97" height="26">
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-label="Introduction">
+      <video class="hero-media" muted loop playsinline preload="metadata" poster="assets/media/hero-poster.jpg" aria-hidden="true">
+        <source src="assets/media/hero.webm" type="video/webm">
+        <source src="assets/media/hero.mp4" type="video/mp4">
+      </video>
+      <div class="hero-content">
+        <span class="chip">Coming Soon</span>
+        <h1>Something New Is on Its Way</h1>
+        <p class="lead">Appahand is a Ghanaian trading company getting ready to open its doors.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#register">Get Notified</a>
+          <a class="btn btn-secondary" href="#about">Learn More</a>
+        </div>
+      </div>
+      <button class="media-control" type="button" aria-label="Pause background video: aerial view of a coastal city at dusk" aria-pressed="false">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor"/></svg>
+      </button>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container-wide statement-row reveal">
+        <div>
+          <h2 class="statement">General Trading, Rooted in Ghana</h2>
+          <p class="lead">A private limited company built to bring quality everyday goods to more people, with service you can rely on.</p>
+        </div>
+        <div class="stat" aria-label="Established 2026">
+          <div class="stat-num" data-count="2026">2026</div>
+          <div class="stat-label">Established</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0" aria-labelledby="solar-heading">
+      <div class="container-text section-head reveal">
+        <h2 class="section-heading" id="solar-heading">Powered by the Sun</h2>
+        <p class="lead">Solar energy is part of what's coming, for every scale.</p>
+      </div>
+      <div class="container">
+        <div class="showcase-frame">
+          <img class="is-active" src="assets/media/solar-home.jpg" alt="A modern home with solar panels across its roof, surrounded by palm trees" width="1920" height="1080" loading="lazy">
+          <img src="assets/media/solar-farm.jpg" alt="A solar array beside green crop fields powering a farm's irrigation pump" width="1920" height="1080" loading="lazy">
+          <img src="assets/media/solar-business.jpg" alt="A commercial building with its flat roof covered in rows of solar panels" width="1920" height="1080" loading="lazy">
+          <img src="assets/media/solar-plant.jpg" alt="Long rows of solar panels at a large solar plant stretching to the horizon" width="1920" height="1080" loading="lazy">
+        </div>
+        <div class="showcase-tabs" role="tablist" aria-label="Solar for every scale">
+          <button class="showcase-tab" role="tab" aria-selected="true"><span class="showcase-bar"><i></i></span><span class="showcase-title">Home</span><span class="showcase-desc">Reliable power for the places you live.</span></button>
+          <button class="showcase-tab" role="tab" aria-selected="false" tabindex="-1"><span class="showcase-bar"><i></i></span><span class="showcase-title">Farm</span><span class="showcase-desc">Energy for irrigation, storage and growth.</span></button>
+          <button class="showcase-tab" role="tab" aria-selected="false" tabindex="-1"><span class="showcase-bar"><i></i></span><span class="showcase-title">Business</span><span class="showcase-desc">Lower running costs for shops, offices and warehouses.</span></button>
+          <button class="showcase-tab" role="tab" aria-selected="false" tabindex="-1"><span class="showcase-bar"><i></i></span><span class="showcase-title">Plant</span><span class="showcase-desc">Utility-scale power for communities and industry.</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0" aria-labelledby="focus-heading">
+      <div class="container-text section-head reveal">
+        <h2 class="section-heading" id="focus-heading">What We're Building</h2>
+        <p class="lead">Three commitments behind everything we do.</p>
+      </div>
+
+      <div class="panel" aria-live="polite">
+        <img class="panel-art is-active" src="assets/media/range.jpg" alt="A bright store aisle with neatly stocked shelves of everyday essentials" width="1920" height="1080" loading="lazy">
+        <img class="panel-art" src="assets/media/quality.jpg" alt="Hands carefully checking fresh produce and packaged goods on a wooden counter" width="1920" height="1080" loading="lazy">
+        <img class="panel-art" src="assets/media/service.jpg" alt="A smiling shopkeeper handing a shopping bag to a customer" width="1920" height="1080" loading="lazy">
+        <p class="panel-caption" id="panel-caption">A wide range of everyday essentials, all in one place.</p>
+      </div>
+
+      <div class="container-text">
+        <div class="tabs" role="tablist" aria-label="Our focus">
+          <span class="tab-indicator" aria-hidden="true"></span>
+          <button class="tab" role="tab" aria-selected="true" aria-controls="panel-caption" data-caption="A wide range of everyday essentials, all in one place.">Range</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="panel-caption" tabindex="-1" data-caption="Carefully sourced goods, held to a standard we stand behind.">Quality</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="panel-caption" tabindex="-1" data-caption="Local service from a team that knows its customers by name.">Service</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0" id="contact" aria-labelledby="contact-heading">
+      <div class="container notify reveal">
+        <div>
+          <h2 id="contact-heading">Be First to Know</h2>
+          <p>We're putting the finishing touches on what comes next. Register below and we'll let you know the moment we launch.</p>
+          <p>For trade and partnership enquiries, <a href="mailto:appahandgh@gmail.com">get in touch</a>.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#register">Notify Me</a>
+            <a class="btn btn-secondary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=appahandgh@gmail.com" target="_blank" rel="noopener">Email Us</a>
+          </div>
+        </div>
+        <div class="notify-card">
+          <div class="fact">
+            <span class="fact-label">Company</span>
+            <span class="fact-value">Appahand Ghana Limited</span>
+          </div>
+          <div class="fact">
+            <span class="fact-label">Sector</span>
+            <span class="fact-value">General Trading</span>
+          </div>
+          <div class="fact">
+            <span class="fact-label">Based In</span>
+            <span class="fact-value">Accra, Ghana</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0" id="register" aria-labelledby="register-heading">
+      <div class="container-text section-head reveal">
+        <h2 class="section-heading" id="register-heading">Register Your Interest</h2>
+        <p class="lead">Tell us a little about yourself and we'll keep you in the loop.</p>
+        <div class="form-toggle-row">
+          <button class="btn btn-primary" id="form-toggle" type="button" aria-expanded="false" aria-controls="form-panel">Register Your Interest</button>
+        </div>
+        <p class="form-thanks" id="form-thanks" role="status" hidden>Thank you! We've received your details and will be in touch.</p>
+      </div>
+      <div class="container form-collapse" id="form-panel">
+        <div class="form-inner">
+        <div class="form-frame">
+          <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeuW9ESu_LhP4cZ02ozp3po12pCeaGoX3OqYr27UAkyBwH-0g/viewform?embedded=true" title="Appahand registration form" loading="lazy">Loading…</iframe>
+        </div>
+        <p class="form-fallback">Form not loading? <a href="https://docs.google.com/forms/d/e/1FAIpQLSeuW9ESu_LhP4cZ02ozp3po12pCeaGoX3OqYr27UAkyBwH-0g/viewform" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="banner" aria-labelledby="banner-heading">
+      <img src="assets/media/banner.jpg" alt="" width="1920" height="1080" loading="lazy">
+      <div class="banner-content">
+        <h2 id="banner-heading">See You Soon in Accra</h2>
+        <p class="lead">We can't wait to welcome you.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#register">Get Notified</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; <span id="year">2026</span> Appahand Ghana Limited</span>
+    <a href="mailto:appahandgh@gmail.com">appahandgh@gmail.com</a>
+    <span>Accra, Ghana</span>
+  </footer>
+
+  <script>
+    (function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Hero animation pause control
+      var hero = document.querySelector('.hero');
+      var ctrl = document.querySelector('.media-control');
+      var pauseIcon = ctrl.innerHTML;
+      var playIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>';
+      var video = hero.querySelector('video');
+      var paused = false;
+      function setPaused(p) {
+        paused = p;
+        if (p) { video.pause(); } else { var pr = video.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        ctrl.setAttribute('aria-pressed', String(p));
+        ctrl.setAttribute('aria-label', (p ? 'Play' : 'Pause') + ' background video: aerial view of a coastal city at dusk');
+        ctrl.innerHTML = p ? playIcon : pauseIcon;
+      }
+      ctrl.addEventListener('click', function () { setPaused(!paused); });
+      setPaused(reduce);
+
+      // Segmented tabs swap the art and caption
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+      var arts = document.querySelectorAll('.panel-art');
+      var caption = document.getElementById('panel-caption');
+      var indicator = document.querySelector('.tab-indicator');
+      function select(i, focus) {
+        tabs.forEach(function (t, j) {
+          var on = i === j;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          arts[j].classList.toggle('is-active', on);
+        });
+        indicator.style.transform = 'translateX(calc(' + i + ' * (100% + 4px)))';
+        caption.style.opacity = 0;
+        setTimeout(function () {
+          caption.textContent = tabs[i].getAttribute('data-caption');
+          caption.style.opacity = 1;
+        }, reduce ? 0 : 150);
+        if (focus) tabs[i].focus();
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { select(i); });
+        t.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight') { e.preventDefault(); select((i + 1) % tabs.length, true); }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); select((i - 1 + tabs.length) % tabs.length, true); }
+        });
+      });
+
+      // Solar showcase: auto-advancing progress tabs
+      (function () {
+        var stabs = Array.prototype.slice.call(document.querySelectorAll('.showcase-tab'));
+        var simgs = document.querySelectorAll('.showcase-frame img');
+        var cur = 0, timer = null, auto = !reduce;
+        function show(i, focus) {
+          cur = i;
+          stabs.forEach(function (t, j) {
+            var on = i === j;
+            t.setAttribute('aria-selected', String(on));
+            t.tabIndex = on ? 0 : -1;
+            t.classList.remove('is-timing');
+            simgs[j].classList.toggle('is-active', on);
+          });
+          if (focus) stabs[i].focus();
+          clearTimeout(timer);
+          if (auto) {
+            void stabs[i].offsetWidth; // restart bar animation
+            stabs[i].classList.add('is-timing');
+            timer = setTimeout(function () { show((cur + 1) % stabs.length); }, 6000);
+          }
+        }
+        stabs.forEach(function (t, i) {
+          t.addEventListener('click', function () { auto = false; show(i); });
+          t.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight') { e.preventDefault(); auto = false; show((i + 1) % stabs.length, true); }
+            if (e.key === 'ArrowLeft') { e.preventDefault(); auto = false; show((i - 1 + stabs.length) % stabs.length, true); }
+          });
+        });
+        show(0);
+      })();
+
+      // Registration form: collapsed until requested
+      (function () {
+        var toggle = document.getElementById('form-toggle');
+        var panel = document.getElementById('form-panel');
+        var section = document.getElementById('register');
+        var frame = panel.querySelector('iframe');
+        var thanks = document.getElementById('form-thanks');
+        var formSrc = frame.getAttribute('src');
+        var loads = 0, resetting = false;
+        function setOpen(open) {
+          if (open) thanks.hidden = true;
+          panel.classList.toggle('is-open', open);
+          toggle.setAttribute('aria-expanded', String(open));
+          toggle.textContent = open ? 'Hide Form' : 'Register Your Interest';
+        }
+        toggle.addEventListener('click', function () {
+          setOpen(!panel.classList.contains('is-open'));
+        });
+        document.querySelectorAll('a[href="#register"]').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            setOpen(true);
+            section.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+            if (history.replaceState) history.replaceState(null, '', '#register');
+          });
+        });
+        if (location.hash === '#register') setOpen(true);
+
+        // The form is cross-origin, so detect submission by the iframe navigating
+        // to Google's confirmation page (any load after the first one).
+        frame.addEventListener('load', function () {
+          if (resetting) { resetting = false; loads = 1; return; }
+          loads += 1;
+          if (loads < 2) return;
+          setOpen(false);
+          thanks.hidden = false;
+          section.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+          // Reload a blank form once the panel has finished closing.
+          setTimeout(function () { resetting = true; frame.setAttribute('src', formSrc); }, 600);
+        });
+      })();
+
+      // Reveal on scroll + count-up
+      var counted = false;
+      function countUp(el) {
+        if (counted || reduce) return;
+        counted = true;
+        var target = +el.getAttribute('data-count'), start = target - 40, t0 = null;
+        function step(ts) {
+          if (!t0) t0 = ts;
+          var p = Math.min((ts - t0) / 1200, 1);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(start + (target - start) * eased);
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+      var reveals = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window) || reduce) {
+        reveals.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          var num = entry.target.querySelector('[data-count]');
+          if (num) countUp(num);
+          io.unobserve(entry.target);
+        });
+      }, { threshold: 0.2 });
+      reveals.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</body>
+</html>
